@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Definição em 30 dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edefec;--ink:#17222b;--mut:#56646e;--rule:#c8cecb;--azul:#2b59c3;--musgo:#3f7a58;--musgo-a:#3f7a5833;--alerta:#c42f5c;--ambar:#a86f00;--f1:"Archivo",system-ui,sans-serif;--f2:"IBM Plex Sans",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#131b21;--ink:#e4e9ec;--mut:#9aa8b2;--rule:#2c3943;--azul:#7ea2ff;--musgo:#7cc79a;--musgo-a:#7cc79a30;--alerta:#ff7a9c;--ambar:#f0b84a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f2);padding:clamp(16px,4vw,48px) clamp(16px,4vw,56px)}
+.w{max-width:1120px;margin:0 auto}
+h1{font:800 clamp(30px,5.2vw,58px)/1.04 var(--f1);font-stretch:125%;letter-spacing:-.01em;max-width:21ch;margin:10px 0 0}
+h2{font:700 20px/1.2 var(--f1);font-stretch:112%;margin-bottom:6px}
+.mut{color:var(--mut)}.sub{max-width:64ch;margin-top:14px}
+section{border-top:1px solid var(--rule);padding:30px 0;margin-top:34px}
+.g{display:grid;gap:34px;grid-template-columns:repeat(12,1fr)}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}
+@media(max-width:860px){.c8,.c4,.c6{grid-column:span 12}}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{font:500 11px var(--f2);fill:var(--mut);font-variant-numeric:tabular-nums}
+.lane{stroke:var(--rule);stroke-width:1}
+dl{display:grid;grid-template-columns:1fr auto;gap:9px 18px;font-variant-numeric:tabular-nums;margin-top:12px}
+dt{color:var(--mut)}dd{font-weight:600;text-align:right}
+.tag{display:inline-block;margin-top:14px;padding:2px 10px;border-radius:99px;font-size:13px;border:1px solid var(--ambar);color:var(--ambar)}
+.sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px;margin-top:10px}
+.sm b{font:700 14px var(--f1);font-stretch:112%}
+ul.al{list-style:none;padding:0;display:grid;gap:14px;max-width:72ch;margin-top:12px}
+ul.al li{padding-left:14px;border-left:3px solid var(--rule)}
+ul.al li.ok{border-color:var(--musgo)}ul.al li.warn{border-color:var(--ambar)}ul.al li.bad{border-color:var(--alerta)}
+ul.al small{color:var(--mut);margin-left:6px}
+.tk{transform-origin:bottom;transform-box:fill-box;animation:up .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*24ms)}
+@keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.tk{animation:none}}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+footer{border-top:1px solid var(--rule);padding-top:20px;margin-top:34px;max-width:72ch;color:var(--mut);font-size:14px}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+</style>
+</head>
+<body><div class="w">
+<header>
+  <p class="mut" id="meta"></p>
+  <h1 id="h"></h1>
+  <p class="sub" id="det"></p>
+  <p class="sub mut" id="via"></p>
+  <div id="demo"></div>
+  <div id="tira" style="margin-top:26px"></div>
+  <div class="lg"><span><i style="background:var(--azul)"></i>dia completo (3–4 de 4)</span><span><i style="background:var(--ambar)"></i>parcial</span><span><i style="background:var(--alerta)"></i>sem registro útil</span><span><i style="background:var(--rule)"></i>ainda não chegou</span></div>
+</header>
+
+<section class="g">
+  <div class="c8"><h2>Peso e corredor de perda</h2><p class="mut" style="margin-bottom:10px">Faixa verde: 0,5–1% do peso por semana. Linha: média móvel de 7 dias. Tracejado: projeção no ritmo atual.</p><div id="peso"></div></div>
+  <div class="c4"><h2>Números de agora</h2><dl id="kpi"></dl></div>
+</section>
+
+<section><h2>Cintura e força</h2><p class="mut">Cintura tende a acompanhar a gordura abdominal; os testes de força mostram se você está mantendo músculo.</p><div class="sm" id="sm"></div></section>
+
+<section class="g">
+  <div class="c6"><h2>Corrida</h2><p class="mut" style="margin-bottom:8px">Quilômetros por dia; o longão aparece mais alto.</p><div id="run"></div><dl id="runw"></dl></div>
+  <div class="c6"><h2>Proteína e sono</h2><p class="mut" style="margin-bottom:8px">Linhas tracejadas: alvo de proteína e 7 h de sono.</p><div id="pro"></div><div id="sono" style="margin-top:18px"></div></div>
+</section>
+
+<section><h2>Aderência dia a dia</h2><div id="heat" style="margin-top:12px"></div></section>
+
+<section><h2>Decisões e alertas</h2><ul class="al" id="al"></ul></section>
+
+<footer>Este painel mostra tendência, não promessa. Estimativa de % de gordura e aparência do abdômen têm erro grande; limiares, estudos e níveis de evidência estão em references/evidencias.md.</footer>
+</div>
+
+<script id="dados" type="application/json">__DADOS__</script>
+<script>
+const D=JSON.parse(document.getElementById('dados').textContent);
+const P=D.perfil,PL=D.plano||{},A=D.avaliacao||{},K=A.kpis||{},N=+P.dias||30,T0=Date.parse(P.inicio),W=640;
+const R=(D.registros||[]).slice().sort((a,b)=>a.data<b.data?-1:1);
+const $=id=>document.getElementById(id);
+const dia=r=>Math.round((Date.parse(r.data)-T0)/864e5);
+const f=(v,d=1)=>v==null||isNaN(v)?'–':(+v).toFixed(d).replace('.',',');
+const sc=(a,b,c,d)=>v=>c+(v-a)*(d-c)/((b-a)||1);
+const ln=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const vazio='<p class="mut">Sem registros ainda.</p>';
+
+function eixos(xs,ys,m,H,y0,y1,fy){let s='';
+  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=ys(v).toFixed(1);
+    s+=`<line class="lane" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${+y+3.5}" text-anchor="end">${fy(v)}</text>`}
+  for(let d=0;d<=N;d+=7)s+=`<text x="${xs(d)}" y="${H-4}" text-anchor="middle">dia ${d}</text>`;
+  return s}
+
+function pesoChart(){
+  const H=290,m={l:46,r:14,t:12,b:24};
+  const pts=R.filter(r=>r.peso_kg).map(r=>[dia(r),r.peso_kg,r.data]);
+  if(!pts.length)return vazio;
+  const p0=pts[0][1],hi=d=>p0*(1-.005*d/7),lo=d=>p0*(1-.010*d/7);
+  const roll=pts.map(p=>{const w=pts.filter(q=>q[0]<=p[0]&&q[0]>p[0]-7);return[p[0],mean(w.map(q=>q[1]))]});
+  const u=roll[roll.length-1],tr=K.taxa_pct_sem;
+  const proj=tr!=null?[[u[0],u[1]],[N,u[1]*(1-tr/100*(N-u[0])/7)]]:null;
+  const meta=PL.viabilidade&&PL.viabilidade.peso_meta_kg;
+  const all=[...pts.map(p=>p[1]),hi(0),lo(N)];if(proj)all.push(proj[1][1]);if(meta)all.push(meta);
+  const y0=Math.floor(Math.min(...all)-.4),y1=Math.ceil(Math.max(...all)+.4);
+  const xs=sc(0,N,m.l,W-m.r),ys=sc(y0,y1,H-m.b,m.t);
+  let s=eixos(xs,ys,m,H,y0,y1,v=>f(v,1));
+  s+=`<path d="M${xs(0)} ${ys(hi(0))}L${xs(N)} ${ys(hi(N))}L${xs(N)} ${ys(lo(N))}L${xs(0)} ${ys(lo(0))}Z" fill="var(--musgo-a)"/>`;
+  if(meta)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(meta)}" y2="${ys(meta)}" stroke="var(--alerta)" stroke-dasharray="2 5" stroke-width="1.5"/><text x="${W-m.r}" y="${ys(meta)-6}" text-anchor="end" style="fill:var(--alerta)">peso-meta ${f(meta)} kg</text>`;
+  s+=pts.map(p=>`<circle cx="${xs(p[0]).toFixed(1)}" cy="${ys(p[1]).toFixed(1)}" r="2.8" fill="var(--azul)" opacity=".4"><title>${p[2]}: ${f(p[1])} kg</title></circle>`).join('');
+  if(proj)s+=`<path d="${ln(proj.map(q=>[xs(q[0]),ys(q[1])]))}" stroke="var(--azul)" stroke-width="2" stroke-dasharray="5 5" fill="none"/>`;
+  s+=`<path d="${ln(roll.map(q=>[xs(q[0]),ys(q[1])]))}" stroke="var(--azul)" stroke-width="2.8" fill="none" stroke-linejoin="round"/>`;
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peso diário, média de 7 dias, corredor de perda e projeção">${s}</svg>`}
+
+function spark(nome,key,un,menorMelhor){
+  const v=R.filter(r=>r[key]).map(r=>[dia(r),r[key]]);
+  if(!v.length)return`<div><b>${nome}</b><p class="mut">Sem registros.</p></div>`;
+  const H=70,m={l:6,r:8,t:8,b:8},a=Math.min(...v.map(q=>q[1])),b=Math.max(...v.map(q=>q[1]));
+  const xs=sc(0,N,m.l,200-m.r),ys=sc(a-(b-a||1)*.2,b+(b-a||1)*.2,H-m.b,m.t);
+  const d=v[v.length-1][1]-v[0][1],bom=menorMelhor?d<=0:d>=0;
+  const c=v.length<2?'var(--mut)':bom?'var(--musgo)':'var(--alerta)';
+  const pts=v.map(q=>[xs(q[0]),ys(q[1])]),e=pts[pts.length-1];
+  return`<div><b>${nome}</b><svg viewBox="0 0 200 ${H}" role="img" aria-label="${nome}: de ${f(v[0][1])} a ${f(v[v.length-1][1])} ${un}"><line class="lane" x1="${m.l}" x2="${200-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>${v.length>1?`<path d="${ln(pts)}" stroke="${c}" stroke-width="2.4" fill="none" stroke-linejoin="round"/>`:''}<circle cx="${e[0]}" cy="${e[1]}" r="3.6" fill="${c}"/></svg><span class="mut">${f(v[0][1],v[0][1]%1?1:0)} para <b style="color:var(--ink)">${f(v[v.length-1][1],v[v.length-1][1]%1?1:0)}</b> ${un} (${d>0?'+':''}${f(d,d%1?1:0)})</span></div>`}
+
+function barras(key,ref,fy,um){
+  const v=R.filter(r=>r[key]!=null).map(r=>[dia(r),r[key],r.data]);
+  if(!v.length)return vazio;
+  const H=140,m={l:40,r:8,t:10,b:22},mx=Math.max(ref||0,...v.map(q=>q[1]))*1.18||1;
+  const xs=sc(0,N,m.l,W-m.r),ys=sc(0,mx,H-m.b,m.t),bw=(W-m.l-m.r)/N*.66;
+  let s=eixos(xs,ys,m,H,0,mx,fy);
+  s+=v.map(q=>{const ok=ref==null||q[1]>=ref;return`<rect x="${(xs(q[0])-bw/2).toFixed(1)}" y="${ys(q[1]).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H-m.b-ys(q[1])).toFixed(1)}" rx="1.5" fill="${ok?'var(--azul)':'var(--ambar)'}"><title>${q[2]}: ${f(q[1],1)} ${um}</title></rect>`}).join('');
+  if(ref!=null)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(ref)}" y2="${ys(ref)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".7"/>`;
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${key} por dia">${s}</svg>`}
+
+function runChart(){
+  const v=R.filter(r=>r.corrida_km>0).map(r=>[dia(r),r.corrida_km,r.data]);
+  if(!v.length)return vazio;
+  const H=150,m={l:40,r:8,t:10,b:22},mx=Math.max(...v.map(q=>q[1]))*1.2;
+  const xs=sc(0,N,m.l,W-m.r),ys=sc(0,mx,H-m.b,m.t),bw=(W-m.l-m.r)/N*.66;
+  let s=eixos(xs,ys,m,H,0,mx,x=>f(x,0));
+  s+=v.map(q=>`<rect x="${(xs(q[0])-bw/2).toFixed(1)}" y="${ys(q[1]).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H-m.b-ys(q[1])).toFixed(1)}" rx="1.5" fill="${q[1]>=9?'var(--ink)':'var(--azul)'}"><title>${q[2]}: ${f(q[1])} km</title></rect>`).join('');
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quilômetros corridos por dia">${s}</svg>`}
+
+function semanas(){const w={};R.forEach(r=>{const k=Math.floor(dia(r)/7)+1;if(r.corrida_km)w[k]=(w[k]||0)+r.corrida_km});
+  return Object.keys(w).map(k=>`<dt>Semana ${k}</dt><dd>${f(w[k])} km</dd>`).join('')}
+
+function tira(){
+  const hoje=A.dia||1,alvo=PL.proteina_g;let s='';const h=52;
+  for(let i=0;i<N;i++){
+    const r=R.find(x=>dia(x)===i);let sc_=0;
+    if(r){sc_=(r.peso_kg?1:0)+(alvo&&r.proteina_g>=.9*alvo?1:0)+(r.sono_h>=7?1:0)+((r.corrida_km>0||r.series_duras>0)?1:0)}
+    const fut=i>=hoje,c=fut?'var(--rule)':sc_>=3?'var(--azul)':sc_>=2?'var(--ambar)':'var(--alerta)';
+    const alt=fut?8:8+sc_*11,x=i*(W/N);
+    s+=`<rect class="tk" style="--i:${i}" x="${x+1}" y="${h-alt}" width="${W/N-3}" height="${alt}" rx="2" fill="${c}"><title>Dia ${i+1}: ${fut?'ainda não chegou':sc_+' de 4 critérios'}</title></rect>`}
+  return`<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="Trinta dias; altura indica quantos de 4 critérios foram cumpridos">${s}</svg>`}
+
+function heat(){
+  const alvo=PL.proteina_g,rows=[['Pesou',r=>!!r.peso_kg],['Proteína no alvo',r=>!!alvo&&r.proteina_g>=.9*alvo],['Dormiu 7 h ou mais',r=>r.sono_h>=7],['Treinou ou correu',r=>r.corrida_km>0||r.series_duras>0]];
+  const l=118,cw=(W-l)/N,rh=22;let s='';
+  rows.forEach((rw,j)=>{s+=`<text x="${l-8}" y="${j*rh+15}" text-anchor="end">${rw[0]}</text>`;
+    for(let i=0;i<N;i++){const r=R.find(x=>dia(x)===i),fut=i>=(A.dia||1);const ok=r&&rw[1](r);
+      s+=`<rect x="${l+i*cw+1}" y="${j*rh+2}" width="${cw-2.5}" height="${rh-5}" rx="2" fill="${fut?'none':ok?'var(--azul)':'var(--rule)'}" stroke="${fut?'var(--rule)':'none'}"><title>Dia ${i+1}, ${rw[0]}: ${fut?'–':ok?'sim':'não'}</title></rect>`}});
+  return`<svg viewBox="0 0 ${W} ${rows.length*rh+4}" role="img" aria-label="Grade de aderência por critério e dia">${s}</svg>`}
+
+// ---- montagem ----
+const ini=new Date(T0).toLocaleDateString('pt-BR',{timeZone:'UTC'});
+$('meta').textContent=`Dia ${A.dia||1} de ${N}, início em ${ini}`;
+$('h').textContent=A.headline||'Sem dados suficientes ainda.';
+$('det').textContent=A.detalhe||'';
+$('via').textContent=PL.viabilidade?PL.viabilidade.texto:(PL.avisos&&PL.avisos[0])||'';
+if(D.demo)$('demo').innerHTML='<span class="tag">Dados de exemplo, não são seus</span>';
+$('tira').innerHTML=tira();
+$('peso').innerHTML=pesoChart();
+const ea=K.ea!=null?K.ea:PL.ea_kcal_kg_mm;
+$('kpi').innerHTML=[['Peso, média de 7 dias',K.peso_media7!=null?f(K.peso_media7)+' kg':'–'],['Perda recente',K.taxa_pct_sem!=null?f(K.taxa_pct_sem,2)+' %/sem':'–'],['Peso-meta',PL.viabilidade?f(PL.viabilidade.peso_meta_kg)+' kg':'–'],['Calorias alvo',PL.calorias_alvo?PL.calorias_alvo+' kcal':'–'],['Proteína alvo',PL.proteina_g?PL.proteina_g+' g':'–'],['Corrida, 7 dias',f(K.km_7d)+' km'],['Sono, média de 7 dias',K.sono_media7!=null?f(K.sono_media7)+' h':'–'],['Energia disponível',ea!=null?f(ea,0)+' kcal/kg MM':'–']].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+$('sm').innerHTML=spark('Cintura','cintura_cm','cm',true)+spark('Flexões, máximo','flexoes_max','rep',false)+spark('Rodinha, máximo','rodinha_max','rep',false)+spark('Barra, máximo','barra_max','rep',false);
+$('run').innerHTML=runChart();$('runw').innerHTML=semanas();
+$('pro').innerHTML=barras('proteina_g',PL.proteina_g,v=>f(v,0),'g');
+$('sono').innerHTML=barras('sono_h',7,v=>f(v,0),'h');
+$('heat').innerHTML=heat();
+$('al').innerHTML=(A.alertas||[]).map(a=>`<li class="${a.nivel}">${a.texto}${a.fonte?`<small>${a.fonte}</small>`:''}</li>`).join('');
+</script>
+</body>
+</html>
