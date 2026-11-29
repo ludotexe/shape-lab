@@ -2,6 +2,8 @@
 
 > Skill de coach baseado em evidências para definição muscular — calistenia + corrida, rastreamento diário e painel HTML. Funciona com qualquer editor de texto ou app de notas, sem dependências externas.
 
+![Shape Lab dashboard preview](preview.png)
+
 ## O que faz
 
 | Subcomando | O que produz |
