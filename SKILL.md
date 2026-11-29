@@ -1,11 +1,11 @@
 ---
 name: shape-lab
-description: Coach baseado em evidências para ganhar definição visível (peito, braços e abdômen) combinando calistenia e corrida, com veredito honesto sobre o que é viável, plano semanal, checagem diária/semanal e painel HTML visual que atualiza a pasta "notas/Shape-Lab" do Obsidian. Use SEMPRE que o usuário falar de shape-lab, definição muscular, tanquinho, secar/perder gordura da barriga, calistenia, flexão, rodinha abdominal, barra fixa, corrida com treino de força, "grease the groove", check-in de treino, peso/cintura, ou pedir para atualizar o painel/notas de treino — mesmo que não cite "definição" ou "30 dias".
+description: Coach baseado em evidências para ganhar definição visível (peito, braços e abdômen) combinando calistenia e corrida, com veredito honesto sobre o que é viável, plano semanal, checagem diária/semanal e painel HTML visual. Grava arquivos .md, .json e .html em qualquer pasta local (padrão ~/notas/Shape-Lab). Use SEMPRE que o usuário falar de shape-lab, definição muscular, tanquinho, secar/perder gordura da barriga, calistenia, flexão, rodinha abdominal, barra fixa, corrida com treino de força, "grease the groove", check-in de treino, peso/cintura, ou pedir para atualizar o painel/notas de treino — mesmo que não cite "definição" ou "30 dias".
 ---
 
 # Shape Lab (calistenia + corrida)
 
-Skill para o Antigravity. Lê e escreve na pasta `notas/` do Obsidian e gera um painel HTML.
+Skill para o Antigravity. Grava arquivos `.md`, `.json` e `.html` em qualquer pasta local configurável via `--notas` ou `NOTAS_DIR`. Não depende de nenhum app externo.
 Idioma: português do Brasil. Tom: neutro, realista, sem motivação vazia.
 
 ## Regras que valem sempre
@@ -36,19 +36,19 @@ Idioma: português do Brasil. Tom: neutro, realista, sem motivação vazia.
 | `semana` | fim de semana / "revisão" | Roda `semana`: médias, taxa de perda, decisões (ajuste de calorias, deload, etc.) |
 | `painel` | "mostre o painel/gráficos" | Roda `painel`: regenera `Painel.html` e `Painel.md` |
 
-## Estrutura criada em `notas/` (Obsidian)
+## Estrutura de saída (qualquer pasta local)
 
 ```
-notas/Shape-Lab/
-├── Painel.md            # resumo + link para o HTML
+<sua-pasta>/Shape-Lab/
+├── Painel.md            # resumo em texto com métricas e alertas
 ├── Painel.html          # dashboard visual (abrir no navegador)
 ├── Plano.md             # plano numérico e semana-modelo
-├── Diario/AAAA-MM-DD.md # nota diária (frontmatter compatível com Dataview)
+├── Diario/AAAA-MM-DD.md # nota diária (frontmatter YAML + corpo resumido)
 ├── Semanal/Semana-N.md  # revisão semanal com decisões
 └── _dados/dados.json    # fonte única de verdade (não editar à mão sem necessidade)
 ```
 
-Pergunte o caminho de `notas/` na primeira vez (ou use a variável de ambiente `NOTAS_DIR`). Nunca apague notas existentes; os scripts só criam/atualizam arquivos dentro de `Shape-Lab/`.
+Padrão: `~/notas/Shape-Lab/`. Personalize via `--notas <caminho>` ou variável `NOTAS_DIR`. Nunca apaga arquivos existentes.
 
 ## Comandos (somente Python 3, sem dependências)
 

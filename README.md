@@ -1,15 +1,15 @@
 # Shape Lab
 
-> Antigravity skill para definição muscular baseada em evidências — calistenia + corrida, rastreamento diário e painel HTML integrado ao Obsidian.
+> Skill de coach baseado em evidências para definição muscular — calistenia + corrida, rastreamento diário e painel HTML. Funciona com qualquer editor de texto ou app de notas, sem dependências externas.
 
 ## O que faz
 
 | Subcomando | O que produz |
 |---|---|
-| `init` | Cria a estrutura de pastas em `~/notas/Shape-Lab/` |
+| `init` | Cria a estrutura de pastas em `<pasta>/Shape-Lab/` |
 | `perfil` | Salva dados do usuário em `_dados/dados.json` |
 | `calcular` | Gera `Plano.md` com calorias, déficit e proteína |
-| `log` | Cria `Diario/AAAA-MM-DD.md` (frontmatter p/ Dataview) |
+| `log` | Cria `Diario/AAAA-MM-DD.md` com frontmatter YAML |
 | `semana` | Gera `Semanal/Semana-N.md` com médias e decisões |
 | `painel` | Regenera `Painel.html` + `Painel.md` com gráficos SVG |
 
@@ -19,25 +19,49 @@
 cp -r shape-lab ~/.agents/skills/shape-lab
 ```
 
+A partir daí, o Antigravity ativa a skill automaticamente quando você mencionar treino, calistenia, corrida, peso ou definição muscular em qualquer conversa.
+
 ## Uso rápido
 
 ```bash
-# Inicializar
-python3 ~/.agents/skills/shape-lab/scripts/definicao.py --notas ~/notas init
+# Inicializar (qualquer pasta)
+python3 scripts/definicao.py --notas ~/minha-pasta init
 
 # Configurar perfil
-python3 ~/.agents/skills/shape-lab/scripts/definicao.py --notas ~/notas perfil \
+python3 scripts/definicao.py --notas ~/minha-pasta perfil \
   --peso 70 --altura 177 --idade 28 --sexo M --gordura 16 --km-semana 30
 
 # Check-in diário
-python3 ~/.agents/skills/shape-lab/scripts/definicao.py --notas ~/notas log \
+python3 scripts/definicao.py --notas ~/minha-pasta log \
   --peso 70.4 --sono 7 --proteina 140 --corrida-km 6
 
-# Painel
-python3 ~/.agents/skills/shape-lab/scripts/definicao.py --notas ~/notas painel
+# Painel HTML (abre no navegador)
+python3 scripts/definicao.py --notas ~/minha-pasta painel
+
+# Visualizar com dados fictícios
+python3 scripts/definicao.py --notas /tmp/demo demo
 ```
 
-## Estrutura
+> O caminho padrão é `~/notas`. Mude com `--notas <caminho>` ou variável de ambiente `NOTAS_DIR`.
+
+## Estrutura de saída
+
+```
+<pasta>/Shape-Lab/
+├── Painel.md            # resumo em texto com KPIs e alertas
+├── Painel.html          # dashboard visual autocontido (sem servidor)
+├── Plano.md             # plano numérico e semana-modelo
+├── Diario/
+│   └── AAAA-MM-DD.md   # nota diária com frontmatter YAML
+├── Semanal/
+│   └── Semana-N.md     # revisão semanal com decisões
+└── _dados/
+    └── dados.json      # fonte única de verdade
+```
+
+Arquivos `.md` legíveis em qualquer editor. `Painel.html` abre direto no navegador — sem servidor, sem instalação.
+
+## Arquivos da skill
 
 ```
 shape-lab/
@@ -62,9 +86,8 @@ shape-lab/
 
 ## Requisitos
 
-- Python 3.8+
-- Obsidian (opcional, para leitura das notas)
-- Antigravity (para ativação automática da skill)
+- Python 3.8+ (sem dependências externas)
+- Antigravity (para ativação automática da skill em conversa)
 
 ## Licença
 
