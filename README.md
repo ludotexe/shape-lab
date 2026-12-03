@@ -1,5 +1,7 @@
 # Shape Lab
 
+[![CI](https://github.com/ludotexe/shape-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ludotexe/shape-lab/actions/workflows/ci.yml)
+
 > Skill de coach baseado em evidências para definição muscular — calistenia + corrida, rastreamento diário e painel HTML. Funciona com qualquer editor de texto ou app de notas, sem dependências externas.
 
 ![Shape Lab dashboard preview](preview.jpg)
